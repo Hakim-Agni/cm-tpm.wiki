@@ -4,7 +4,7 @@ This wiki contains documentation for **cm-tpm**, a Python package for imputing m
 
 ---
 
-## User Guide
+## [[User Guide]]
 Get started quickly and learn how to use the imputer in your own projects.
 
 - [Installation](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#installation)
@@ -13,7 +13,7 @@ Get started quickly and learn how to use the imputer in your own projects.
 - [FAQ](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#frequently-asked-questions)
 
 ---
-## API Documentation
+## [[API Documentation]]
 Understand the architecture, methods, and parameters of the CMImputer class.
 
 - [[Overview]]
@@ -21,6 +21,6 @@ Understand the architecture, methods, and parameters of the CMImputer class.
 - [[Methods]]
 - [[Parameters and Outputs]]
 
---
+---
 
-For more help, visit the [GitHub repository](https://github.com/Hakim-Agni/cm-tpm)
+For more help, visit the [GitHub repository](https://github.com/Hakim-Agni/cm-tpm).
