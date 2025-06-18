@@ -45,7 +45,7 @@ A CM-TPM is trained using input data, which involves learning the parameters of 
 For more details, please refer to the original article or the thesis (link coming soon) corresponding to this package.
 
 
-### Parameters
+### Parameters:
 
 - **settings** : *{'custom', 'fast', 'balanced', 'precise'}, default='custom'*  
 &emsp; The hyperparameters settings to use for the model.  
@@ -116,7 +116,7 @@ For more details, please refer to the original article or the thesis (link comin
 &emsp; Whether to keep features that only have missing values in the imputed dataset.
 
 
-### Attributes
+### Attributes:
 
 - **is_fitted_**: *bool*  
 &emsp; Whether the model is fitted.  
@@ -146,11 +146,12 @@ For more details, please refer to the original article or the thesis (link comin
 &emsp; RandomState that is generated from a seed or a random number generator.
 
 
-### References
+### References:
 
 [Alvara Correia, Gennaro Gala, Erik Quaeghebeur, Cassio de Campos and Robert Peharz, (2023). Continuous Mixtures of Tractable Probabilistic Models. Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 37, No. 6, Pages 7244-7252.](https://arxiv.org/abs/2209.10584) 
 
-### Basic Example
+
+### Basic Example:
 
 ```python
 >>> from cm_tpm import CMImputer
