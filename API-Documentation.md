@@ -1,1 +1,172 @@
-...
+## Welcome to the API documentation of **cm-tpm**!
+
+This document contains the following:
+- [An API Overview](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Overview) of the package.
+- [The CMImputer Class](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#CMImputer), including a full list of parameters.
+- [All methods/functions](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Methods) that can be called.
+- [Several Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Examples) showcasing various features of the package.
+
+---
+# API Overview
+
+The main entry point is the `CMImputer` class. This class is used for all functionalities of the package.
+
+
+### Features
+
+The `CMImputer` class offers the following core features:
+- Fitting a CM-TPM
+- Performing imputation on missing data using a trained CM-TPM
+- Scikit-learn compatible
+- Various configurable hyperparameters
+
+The `CMImpter` class also included several additional features:
+- Automatic pre-processing, including support for categorical and ordinal data
+- Saving and loading CM-TPMs
+- Support for common datatypes (ndarrays, pandas dataframes, Python lists) and common file types (csv, xlsx, parquet, feather)
+- Built-in evaluation functions
+- Debugging options
+
+
+---
+# CMImputer
+
+```python
+class cm_tpm.CMImputer(*, settings='custom', missing_values=nan, n_components_train=256, n_components_impute=2048, latent_dim=4, top_k=None, lo=False, 
+ pc_type='factorized', imputation_method='expectation', ordinal_features=None, max_depth=5, custom_net=None, hidden_layers=4, neurons_per_layer=512, 
+ activation='LeakyReLU', batch_norm=True, dropout_rate=0.1, skip_layers=True, max_iter=100, batch_size_train=1024, batch_size_impute=256, tol=1e-4, 
+ patience=10, lr=0.001, weight_decay=0.01, use_gpu=True, random_state=None, verbose=0, copy=True, keep_empty_features=False)
+``` 
+<!--- [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15) -->
+Imputation for completing missing values using Continuous Mixtures of Tractable Probabilistic Models (CM-TPM), a framework created by [Correia et al. (2023)](https://arxiv.org/abs/2209.10584).
+
+A CM-TPM is trained using input data, which involves learning the parameters of a neural network that outputs TPM structures and parameters. The trained CM-TPM is used to impute missing values by either optimizing the missing values or by using the properties of the TPM component. 
+
+For more details, please refer to the original article or the thesis (link coming soon) corresponding to this package.
+
+
+### Parameters
+
+- **settings** : *{'custom', 'fast', 'balanced', 'precise'}, default='custom'*  
+&emsp; The hyperparameters settings to use for the model.  
+&emsp; - 'custom' : Allows custom hyperparameters by setting them manually.  
+&emsp; - 'fast' : Prioritizes speed over accuracy. Use when speed is most important.  
+&emsp; - 'balanced' : Balances accuracy and speed. The default parameter settings. Suitable for general use.  
+&emsp; - 'precise' : Focuses on accuracy, with less regard to speed. Use when accuracy matters the most.  
+- **missing_values** : *int, float, str, np.nan or list, default=np.nan*  
+&emsp; The placeholder(s) for missing values in the input data. All instances of **missing_values** will be imputed.  
+- **n_components_train** : *int, default=256*  
+&emsp; Number of components to use in the mixture model during training. Values that are a power of 2 are preferred.  
+- **n_components_impute** : *int or None, default=2048*  
+&emsp; Number of components to use in the mixture model during imputation. Values that are a power of 2 are preferred. If None, it uses the same number   
+&emsp; of components as used during training.  
+- **latent_dim** : *int, default=4*  
+&emsp; Dimensionality of the latent variable.  
+- **top_k** : *int or None, default=None*  
+&emsp; The number of components to use for efficient learning. If None, all components are used.  
+- **lo** : *bool, default=False*  
+&emsp; Whether to use latent optimization after training.  
+- **pc_type** : *{'factorized'}, default='factorized'*  
+&emsp; The type of PC to use in the model. Currently, only 'factorized' is supported.  
+- **imputation_method** : *{'expectation', 'optimization'}, default='expectation'*  
+&emsp; The imputation method to use during inferece.  
+&emsp; - 'expectation' : Imputes values by maximizing the expected values. Faster method.  
+&emsp; - 'optimization' : Imputes values by finding the optimal values using an optimizer. More accurate method.  
+- **ordinal_features** : *dict or None, default=None*  
+&emsp; A dictionary containing information on which features have ordinal data and how the values are ordered.  
+- **max_depth** : *int, default=5*  
+&emsp; Maximum depth of the PC, if applicable. Currently not used.  
+- **custom_net** : *nn.Sequential or None, default=None*  
+&emsp; A custom neural network to use in the model.  
+- **hidden_layers** : *int, default=4*  
+&emsp; The number of hidden layers to use in the neural network. Only used if **custom_net**=None.  
+- **neurons_per_layer** : *int or list of ints, default=512*  
+&emsp; The number of neurons in each layer in the neural network. Only used if **custom_net**=None.  
+- **activation** : *{'ReLU', 'LeakyReLU', 'Tanh', 'Sigmoid', 'Identity'}, default='LeakyReLU'*  
+&emsp; The activation function to use in the neural network. Only used if **custom_net**=None.  
+- **batch_norm** : *bool, default=True*  
+&emsp; Whether to use batch normalization in the neural network. Only used if **custom_net**=None. 
+- **dropout_rate** : *float, default=0.1*  
+&emsp; The dropout rate to use in the neural network. Only used if **custom_net**=None.   
+- **skip_layers** : *bool, default=True*  
+&emsp; Whether to use skip layers in the neural network.  
+- **max_iter** : *int, default=100*  
+&emsp; Maximum number of iteration to perform during training.  
+- **batch_size_train** : *int or None, default=1024*  
+&emsp; The batch size to use for training. If None, the entire dataset is used.  
+- **batch_size_impute** : *int or None, default=256*  
+&emsp; The batch size to use for imputing. If None, the entire dataset is used.  
+- **tol** : *float, default=1e-4*  
+&emsp; Tolerance for the convergence criterion.  
+- **patience** : *int, default=10*  
+&emsp; Number of iterations to wait if no improvement and then stop the training.  
+- **lr** : *float, default=0.001*  
+&emsp; The learning rate for the optimizer.  
+- **weight_decay** : *flaot, default=0.01*  
+&emsp; The weight decay (L2 penalty) for the optimizer.  
+- **use_gpu** : *bool, default=True*  
+&emsp; Whether to use GPU for training and imputation if available. If False, CPU is used.  
+- **random_state** : *int, RandomState instance or None, default=None*  
+&emsp; Random seed for reproducibility.  
+- **verbose** : *int, default=0*  
+&emsp; Verbosity level, controls debug messages.  
+- **copy** : *bool, default=True*  
+&emsp; Whether to copy the input data or modify it in place.  
+- **keep_empty_features** : *bool, default=False*  
+&emsp; Whether to keep features that only have missing values in the imputed dataset.
+
+
+### Attributes
+
+- **is_fitted_**: *bool*  
+&emsp; Whether the model is fitted.  
+- **n_features_in_**: *int*  
+&emsp; The number of features in the input data.  
+- **feature_names_in_**: *list of str*  
+&emsp; Names of the input features.  
+- **input_dimension**: *int*  
+&emsp; The number of features in the input data after pre-processing.  
+- **log_likelihood_**: *float*  
+&emsp; Log-likelihood of the data under the model.  
+- **training_likelihoods_**: *list of floats*  
+&emsp; List of recorded log-likelihoods during training.  
+- **imputing_likelihoods_**: *list of floats*  
+&emsp; List of recorded log-likelihoods during imputation.  
+- **mean_**: *list of floats*  
+&emsp; The mean values for each feature observed during training.  
+- **std_**: *list of floats*  
+&emsp; The standard deviations for each feature observed during training.  
+- **binary_info_**: *list*  
+&emsp; The information about binary features observed during training.  
+- **integer_info_**: *list*  
+&emsp; The information about integer features observed during training.  
+- **categorical_info_**: *list*  
+&emsp; The information about categorical features observed during training.  
+- **random_state_**: *RandomState instance*  
+&emsp; RandomState that is generated from a seed or a random number generator.
+
+
+### References
+
+[Alvara Correia, Gennaro Gala, Erik Quaeghebeur, Cassio de Campos and Robert Peharz, (2023). Continuous Mixtures of Tractable Probabilistic Models. Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 37, No. 6, Pages 7244-7252.](https://arxiv.org/abs/2209.10584) 
+
+### Basic Example
+
+```python
+>>> from cm_tpm import CMImputer
+>>> import numpy as np
+>>> X = [[1, 2, np.nan], [4, 5, 6], [np.nan, 8, 9]]
+>>> imputer = CMImputer(random_state=0)
+>>> imputer.fit_transform(X)
+array([[1., 2., 3.],
+       [4., 5., 6.],
+       [1., 8., 9.]])
+```
+For more detailed examples, see [several examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Examples) in this document.
+
+
+---
+# Methods
+
+---
+# Examples
