@@ -1,10 +1,10 @@
 ## Welcome to the API documentation of **cm-tpm**!
 
 This document contains the following:
-- [An API Overview](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Overview) of the package.
-- [The CMImputer Class](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#CMImputer), including a full list of parameters.
-- [All methods/functions](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Methods) that can be called.
-- [Several Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Examples) showcasing various features of the package.
+- [An API Overview](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#api-overview) of the package.
+- [The CMImputer Class](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#cmimputer), including a full list of parameters.
+- [All methods/functions](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#methods) that can be called.
+- [Several Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples) showcasing various features of the package.
 
 ---
 # API Overview
