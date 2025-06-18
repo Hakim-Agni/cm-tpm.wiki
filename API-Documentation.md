@@ -163,7 +163,7 @@ array([[1., 2., 3.],
        [4., 5., 6.],
        [1., 8., 9.]])
 ```
-For more detailed examples, see [several examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#Examples) in this document.
+For more detailed examples, see [several examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples) in this document.
 
 
 ---
