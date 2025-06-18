@@ -169,7 +169,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 ---
 # Methods
 
-`fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
+`fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
 &emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*.  
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
