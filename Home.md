@@ -16,10 +16,10 @@ Get started quickly and learn how to use the imputer in your own projects.
 ## [[API Documentation]]
 Understand the architecture, methods, and parameters of the CMImputer class.
 
-- [[Overview]]
-- [[CMImputer Class]]
-- [[Methods]]
-- [[Parameters and Outputs]]
+- [Overview](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#api-overview)
+- [CMImputer Class](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#cmimputer)
+- [Methods](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#methods)
+- [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples)
 
 ---
 
