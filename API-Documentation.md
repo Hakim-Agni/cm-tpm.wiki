@@ -58,8 +58,8 @@ For more details, please refer to the original article or the thesis (link comin
 - **n_components_train** : *int, default=256*  
 &emsp; Number of components to use in the mixture model during training. Values that are a power of 2 are preferred.  
 - **n_components_impute** : *int or None, default=2048*  
-&emsp; Number of components to use in the mixture model during imputation. Values that are a power of 2 are preferred. If None, it uses the same number   
-&emsp; of components as used during training.  
+&emsp; Number of components to use in the mixture model during imputation. Values that are a power of 2 are preferred.  
+&emsp; If None, it uses the same number of components as used during training.  
 - **latent_dim** : *int, default=4*  
 &emsp; Dimensionality of the latent variable.  
 - **top_k** : *int or None, default=None*  
