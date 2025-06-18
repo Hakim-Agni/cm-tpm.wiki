@@ -37,7 +37,7 @@ class cm_tpm.CMImputer(*, settings='custom', missing_values=nan, n_components_tr
  activation='LeakyReLU', batch_norm=True, dropout_rate=0.1, skip_layers=True, max_iter=100, batch_size_train=1024, batch_size_impute=256, tol=1e-4, 
  patience=10, lr=0.001, weight_decay=0.01, use_gpu=True, random_state=None, verbose=0, copy=True, keep_empty_features=False)
 ``` 
-<!--- [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15) -->
+<p align="right"><a href="https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15">source</a></p>
 Imputation for completing missing values using Continuous Mixtures of Tractable Probabilistic Models (CM-TPM), a framework created by [Correia et al. (2023)](https://arxiv.org/abs/2209.10584).
 
 A CM-TPM is trained using input data, which involves learning the parameters of a neural network that outputs TPM structures and parameters. The trained CM-TPM is used to impute missing values by either optimizing the missing values or by using the properties of the TPM component. 
@@ -168,6 +168,41 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 
 ---
 # Methods
+
+`fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
+&emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*.  
+&emsp; **Parameters**:  
+&emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
+&emsp; &emsp; &emsp; Input data with 2 dimensions used to train the model.  
+&emsp; &emsp; - **save_model_path** : *str or None, default=None*  
+&emsp; &emsp; &emsp; File location to save the trained model. If None, the model is not saved to a file.  
+&emsp; &emsp; - **sep** : *str, default=','*  
+&emsp; &emsp; &emsp; Delimiter for csv files.  
+&emsp; &emsp; - **decimal** : *str, default='.'*  
+&emsp; &emsp; &emsp; Decimal seperator for csv files.  
+&emsp; **Returns**:  
+&emsp; &emsp; - **self** : *object*  
+&emsp; &emsp; &emsp; The fitted `CMImputer` instance.  
+
+<br></br>
+`transform(X, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L301)  
+&emsp; **Parameters**:  
+&emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
+&emsp; &emsp; &emsp; Input data with 2 dimensions, the missing values in this data are imputed.  
+&emsp; &emsp; - **save_output_path** : *str or None, default=None*  
+&emsp; &emsp; &emsp; If a file location is provided, saves the output data to a file in that location.  
+&emsp; &emsp; &emsp; If this parameter is not set and **X** is a file location, the output is saved to '**X** + _imputed'.  
+&emsp; &emsp; &emsp; Otherwise, the output is not saved to a file.  
+&emsp; &emsp; - **sep** : *str, default=','*  
+&emsp; &emsp; &emsp; Delimiter for csv files.  
+&emsp; &emsp; - **decimal** : *str, default='.'*  
+&emsp; &emsp; &emsp; Decimal seperator for csv files.  
+&emsp; &emsp; - **return_format** : {'auto', 'ndarray', 'dataframe'}, default='auto'  
+&emsp; &emsp; &emsp; Format of the returned imputed data. 'auto' returns the same format as **X**, 'ndarray' always returns a `NumPy` array,  
+&emsp; &emsp; &emsp; and 'dataframe' always returns a `pandas` dataframe.  
+&emsp; **Returns**:  
+&emsp; &emsp; - **X_imputed** : *array-like of shape (n_samples, n_features)*  
+&emsp; &emsp; &emsp; The imputed dataset.  
 
 ---
 # Examples
