@@ -219,7 +219,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
 
 <br></br>
-#### `fit_transform(X, save_model_path=None, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L435)  
+#### `fit_transform(X, save_model_path=None, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L435)  
 &emsp; Fits the imputer and then imputes the missing values in the input data.  
 <br></br>
 &emsp; **Parameters**:  
