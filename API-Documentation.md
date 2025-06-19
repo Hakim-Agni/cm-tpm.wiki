@@ -1,9 +1,9 @@
 ## Welcome to the API documentation of **cm-tpm**!
 
 This document contains the following:
-- [An API Overview](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#api-overview) of the package.
-- [The CMImputer Class](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#cmimputer), including a full list of parameters.
-- [All methods/functions](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#methods) that can be called.
+- [An API Overview](#api-overview) of the package.
+- [The CMImputer Class](#cmimputer), including a full list of parameters.
+- [All methods/functions](#methods) that can be called.
 - [Several Examples](#examples) showcasing various features of the package.
 
 ---
@@ -264,7 +264,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 <br></br>
 #### `load_model(path)`  
 &emsp; Loads a trained model from a specified file location. This is a class method, meaning it can be called without initializing  
-&emsp; a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
+&emsp; a `CMImputer` instance, see [Examples](#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **path** : *str*    
@@ -280,7 +280,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 <br></br>
 #### `transform_from_file(X, load_model_path, )`  
 &emsp; Imputes all missing values in the input data using a `CMImputer` loaded from a file. This is a class method, meaning  
-&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
+&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
