@@ -3,7 +3,7 @@
 This document contains the following:
 - [An API Overview](#api-overview) of the package.
 - [The CMImputer Class](#cmimputer), including a full list of parameters.
-- [All methods/functions](#methods) that can be called.
+- [All Methods/Functions](#methods) that can be called.
 - [Several Examples](#examples) showcasing various features of the package.
 
 ---
