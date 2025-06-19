@@ -722,12 +722,8 @@ print(X_imputed)
 - For CSV files specifically, make sure to enter the correct delimiter and decimal separator in the `fit`, `transform` or `fit_transform` function.
 
 **Expected output**:
-```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
-```
-In this case, the output is also saved to a file: 'path/to/data_imputed.csv'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+- Depends on the data stored in 'path/to/data.csv'.
+- The output is also saved to a file: 'path/to/data_imputed.csv'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
 
 ### XLSX Files
 ```python
@@ -747,12 +743,8 @@ print(X_imputed)
 - To use XLSX files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[excel]`.
 
 **Expected output**:
-```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
-```
-In this case, the output is also saved to a file: 'path/to/data_imputed.xlsx'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+- Depends on the data stored in 'path/to/data.xlsx'.
+- The output is also saved to a file: 'path/to/data_imputed.xlsx'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
 
 ### Parquet Files
 ```python
@@ -772,12 +764,8 @@ print(X_imputed)
 - To use Parquet files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[parquet]`.
 
 **Expected output**:
-```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
-```
-In this case, the output is also saved to a file: 'path/to/data_imputed.parquet'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+- Depends on the data stored in 'path/to/data.parquet'.
+- The output is also saved to a file: 'path/to/data_imputed.parquet'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
 
 ### Feather Files
 ```python
@@ -797,12 +785,8 @@ print(X_imputed)
 - To use Parquet files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[parquet]`.
 
 **Expected output**:
-```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
-```
-In this case, the output is also saved to a file: 'path/to/data_imputed.feather'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+- Depends on the data stored in 'path/to/data.feather'.
+- The output is also saved to a file: 'path/to/data_imputed.feather'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
 
 ### Outputting to a File
 ```python
@@ -835,7 +819,59 @@ array([['1.0' '4.0'],
 
 
 ## Model Saving and Loading
+### Saving a Trained Model
+```python
+import numpy as np
+from cm_tpm import CMImputer
 
+# Example data without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+
+# Example file path where the model must be saved
+filepath = 'path/to/model'      # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+imputer.fit(X_train)
+
+# Save the model to a file
+imputer.save_model(filepath)
+```
+**Notes**:
+- The file path points to a folder where the model will be saved. Two files will be created in this folder: 'config.json' and 'model.pt'.
+- If a custom neural network is used, a third file will be created: 'custom_net.pt'.
+
+**Expected output**:
+```
+Model has been successfully saved at 'path/to/model'.
+```
+
+### Saving Directly using `fit`
+```python
+
+```
+**Expected output**:
+```python
+
+```
+
+### Loading a Trained Model
+```python
+
+```
+**Expected output**:
+```python
+
+```
+
+### Loading and Using a Trained Model Directly using `transform_from_file`
+```python
+
+```
+**Expected output**:
+```python
+
+```
 
 ## Evaluation
 
