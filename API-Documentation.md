@@ -170,7 +170,7 @@ For more detailed examples, see [several examples](#examples) in this document.
 ---
 # Methods
 
-#### `fit(X, save_model_path=None, sep=',', decimal='.')`    
+#### `fit(X, save_model_path=None, sep=',', decimal='.')`  
 &emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
 <br></br>
 &emsp; **Parameters**:  
@@ -374,27 +374,470 @@ For more detailed examples, see [several examples](#examples) in this document.
 
 Here, you can find various example of uses of the package. These examples are sorted by category.
 
-### Core Functionality
-#### Fit and Transform Usage:
+## Core Functionality
+### Fit and Transform Usage
+```python
+import numpy as np
+from cm_tpm import CMImputer
 
-#### Fit_transform Usage:
+# Example data with and without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+X_missing = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
 
-#### Categorical Data:
+# Initialize and fit imputer
+imputer = CMImputer()
+imputer.fit(X_train)
+
+# Impute missing values
+X_imputed = imputer.transform(X_missing)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+```python
+array([[1., 2.],
+       [2., 3.],
+       [3., 4.]])
+```
+
+### Fit_transform Usage
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+```python
+array([[1., 4.],
+       [2., 3.],
+       [1., 4.]])
+```
+
+### Categorical Data
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with and without missing values
+X_train = np.array([['Red', 'Blue'], ['Green', 'Blue'], ['Blue', 'Red'], ['Red', 'Yellow']])
+X_missing = np.array([['Blue', np.nan], ['Green', np.nan], [np.nan, 'Blue']])
+
+# Initialize and fit imputer
+imputer = CMImputer()
+imputer.fit(X_train)
+
+# Impute missing values
+X_imputed = imputer.transform(X_missing)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+```python
+array([['Blue' 'Red'],
+       ['Green' 'Blue'],
+       ['Red' 'Blue']])
+```
+
+## Hyperparameters
+### Fast Settings
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize imputer with 'fast' settings
+imputer = CMImputer(settings='fast')
+
+# Fit the imputer
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+**Notes**:
+- Parameters set by the 'fast' setting **cannot** be overridden.
+
+```python
+array([[1. 5.],
+       [2. 3.],
+       [1. 4.]])
+```
+Using this setting option, you can expect quick results, but less accurate than the other settings.
+
+### Balanced Settings
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize imputer with 'balanced' settings
+imputer = CMImputer(settings='balanced')    # Note: This is the same as using 'imputer = CMImputer()'
+
+# Fit the imputer
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- Parameters set by the 'balanced' setting **cannot** be overridden.
+
+**Expected output**:
+```python
+array([[1. 3.],
+       [2. 3.],
+       [1. 4.]])
+```
+Using this setting option, you can expect better results than using the 'fast' setting, but slightly slower.
+
+### Precise Settings
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize imputer with 'precise' settings
+imputer = CMImputer(settings='precise')
+
+# Fit the imputer
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- Parameters set by the 'precise' setting **cannot** be overridden.
+
+**Expected output**:
+```python
+array([[1. 4.],
+       [2. 3.],
+       [1. 4.]])
+```
+Using this setting option, you can expect accurate results, but slower than the other settings.
+
+### Custom Settings
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize imputer with custom settings
+imputer = CMImputer(settings='custom',
+                    n_components_train=256,
+                    n_components_impute=1024,
+                    latent_dim=8,
+                    top_k=3,
+                    imputation_method="optimization",
+                    max_iter=50)
+
+# Fit the imputer
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+Here, we use a random selection of hyperparameter for demonstration purposed. In practice, you can set every [hyperparameter](#parameters) as you wish.  
+**Expected output**:
+```python
+array([[1. 4.],
+       [2. 3.],
+       [1. 4.]])
+```
+
+### Getting Hyperparameters
+```python
+from cm_tpm import CMImputer
+
+# Initialize imputer with custom settings
+imputer = CMImputer()
+
+# Get the hyperparameters of the imputer
+params = imputer.get_params()
+
+# Print the parameters
+print(params)
+```
+**Expected output**:
+```python
+{'settings': 'custom', 'missing_values': nan, 'n_components_train': 256, 'n_components_impute': 2048, 'latent_dim': 4, 'top_k': None,   
+'lo': False, 'pc_type': 'factorized', 'imputation_method': 'EM', 'ordinal_features': None, 'max_depth': 5, 'custom_net': None,   
+'hidden_layers': 4, 'neurons_per_layer': 512, 'activation': 'LeakyReLU', 'batch_norm': True, 'dropout_rate': 0.1,   
+'skip_layers': False, 'max_iter': 100, 'batch_size_train': 1024, 'batch_size_impute': 256, 'tol': 0.0001, 'patience': 10,   
+'lr': 0.001, 'weight_decay': 0.01, 'use_gpu': True, 'random_state': None, 'verbose': 0, 'copy': True, 'keep_empty_features': False}  
+```
+
+### Setting Hyperparameters (after initialing)
+```python
+from cm_tpm import CMImputer
+
+# Initialize imputer with custom settings
+imputer = CMImputer()
+
+# Set some hyperparameters of the imputer
+imputer.set_params(
+    missing_values='',
+    n_components_train=128,
+    n_components_impute=128,
+)
+
+# Get the relevant hyperparameters
+params = imputer.get_params()
+params = {key: params[key] for key in ["missing_values", "n_components_train", "n_components_impute"]}
+
+# Print the parameters
+print(params)
+```
+**Expected output**:
+```python
+{'missing_values': '', 'n_components_train': 128, 'n_components_impute': 128}
+```
+
+### Setting a Custom Neural Network
+```python
+import numpy as np
+import torch.nn as nn
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Create a custom (sequential) neural network
+neural_network = nn.Sequential(
+    nn.Linear(4, 64),
+    nn.ReLU(),
+    nn.Linear(64, 256),
+    nn.ReLU(),
+    nn.Linear(256, 4),
+)
+
+# Initialize imputer with the custom neural network
+imputer = CMImputer(custom_net=neural_network)
+
+# Fit the imputer
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- Assert that the number of input features in the first layer is equal to the latent dimension (in this case 4).  
+- Assert that the number of output features in the last layer is equal to 2 * the number of  features (in this case also 4).  
+- Currently, only Sequential neural networks from `torch` are supported.  
+
+**Expected output**:
+```python
+array([[1. 4.]
+       [2. 3.]
+       [1. 4.]])
+```
+
+## Related to Data
+### Multiple Missing Value Types
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], ["", 4.0]])
+
+# Initialize and fit imputer
+imputer = CMImputer(missing_values=[np.nan, ""])   # Set the correct missing values
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
+
+### Ordinal Data
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with and without missing values
+X_train = np.array([["Low", 1], ["Medium", 3], ["High", 10], ["Low", 2], ["High", 8]])
+X_missing = np.array([["Low", np.nan], [np.nan, 6], [np.nan, 10]])
+
+# Initialize and fit imputer
+imputer = CMImputer(ordinal_features={0: {"Low": 0, "Medium": 1, "High": 2}})   # Set the correct ordinal data information
+imputer.fit(X_train)
+
+# Impute missing values
+X_imputed = imputer.transform(X_missing)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Expected output**:
+```python
+array([['Low' '2.0'],
+       ['Medium' '6'],
+       ['High' '10']])
+```
+
+### CSV Files
+```python
+from cm_tpm import CMImputer
+
+# Example file path pointing to a CSV file
+filepath = 'path/to/data.csv'      # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(filepath, sep=',', decimal='.')
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- For CSV files specifically, make sure to enter the correct delimiter and decimal separator in the `fit`, `transform` or `fit_transform` function.
+
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
+In this case, the output is also saved to a file: 'path/to/data_imputed.csv'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+
+### XLSX Files
+```python
+from cm_tpm import CMImputer
+
+# Example file path pointing to a XLSX file
+filepath = 'path/to/data.xlsx'      # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(filepath)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- To use XLSX files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[excel]`.
+
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
+In this case, the output is also saved to a file: 'path/to/data_imputed.xlsx'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+
+### Parquet Files
+```python
+from cm_tpm import CMImputer
+
+# Example file path pointing to a Parquet file
+filepath = 'path/to/data.parquet'      # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(filepath)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- To use Parquet files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[parquet]`.
+
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
+In this case, the output is also saved to a file: 'path/to/data_imputed.parquet'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+
+### Feather Files
+```python
+from cm_tpm import CMImputer
+
+# Example file path pointing to a Feather file
+filepath = 'path/to/data.feather'      # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(filepath)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- To use Parquet files, make sure to install the corresponding optional dependency, using: `pip install cm-tpm[parquet]`.
+
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
+In this case, the output is also saved to a file: 'path/to/data_imputed.feather'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
+
+### Outputting to a File
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Example filepath where the output must be saved
+out_filepath = 'path/to/output/data.csv'     # Replace with an actual file path!
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(X, save_output_path=out_filepath)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- The file path can point to one of the following file types: {'.csv', '.xlsx', '.parquet', '.feather'}. In this example, we save to a CSV file.
+- To save to a XSLS, Parquet, or Feather file, make sure to install the relevant optional dependency: `pip install cm-tpm[excel]` or `pip install cm-tpm[parquet]`.
+
+**Expected output**:
+```python
+array([['1.0' '4.0'],
+       ['2.0' '3.0'],
+       ['1.0' '4.0']])
+```
 
 
-### Hyperparameters
+## Model Saving and Loading
 
 
-### Model Saving and Loading
+## Evaluation
 
 
-### Data from Files
+## Debugging
 
 
-### Evaluation
-
-
-### Debugging
-
-
-### Miscellaneous
+## Miscellaneous
