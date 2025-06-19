@@ -684,8 +684,11 @@ from cm_tpm import CMImputer
 X_train = np.array([["Low", 1], ["Medium", 3], ["High", 10], ["Low", 2], ["High", 8]])
 X_missing = np.array([["Low", np.nan], [np.nan, 6], [np.nan, 10]])
 
+# Set the correct ordinal data information
+ordinal_info = {0: {"Low": 0, "Medium": 1, "High": 2}}
+
 # Initialize and fit imputer
-imputer = CMImputer(ordinal_features={0: {"Low": 0, "Medium": 1, "High": 2}})   # Set the correct ordinal data information
+imputer = CMImputer(ordinal_features=ordinal_info)   
 imputer.fit(X_train)
 
 # Impute missing values
