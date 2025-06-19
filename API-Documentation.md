@@ -170,8 +170,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 ---
 # Methods
 
-#### `fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
-&emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*.  
+#### `fit(X, save_model_path=None, sep=',', decimal='.')`    
+&emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
@@ -191,8 +191,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
 
 <br></br>
-#### `transform(X, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L301)  
-&emsp; Imputes all missing values in the input dataset.  
+#### `transform(X, save_output_path=None, sep=',', decimal='.', return_format='auto')`  
+&emsp; Imputes all missing values in the input dataset. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L301)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
@@ -219,8 +219,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
 
 <br></br>
-#### `fit_transform(X, save_model_path=None, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L435)  
-&emsp; Fits the imputer and then imputes the missing values in the input data.  
+#### `fit_transform(X, save_model_path=None, save_output_path=None, sep=',', decimal='.', return_format='auto')`  
+&emsp; Fits the imputer and then imputes the missing values in the input data. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L435)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
@@ -248,8 +248,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
 
 <br></br>
-#### `save_model(path)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L453)  
-&emsp; Saves a trained model to a specified file location.    
+#### `save_model(path)`  
+&emsp; Saves a trained model to a specified file location. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L453)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **path** : *str*    
@@ -262,9 +262,9 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ValueError** : If the model is not fitted.  
 
 <br></br>
-#### `load_model(path)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
+#### `load_model(path)`  
 &emsp; Loads a trained model from a specified file location. This is a class method, meaning it can be called without initializing  
-&emsp; a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples).      
+&emsp; a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **path** : *str*    
@@ -278,9 +278,9 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **FileNotFoundError** : If the file location does not contain model files.  
 
 <br></br>
-#### `transform_from_file(X, load_model_path, )` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
+#### `transform_from_file(X, load_model_path, )`  
 &emsp; Imputes all missing values in the input data using a `CMImputer` loaded from a file. This is a class method, meaning  
-&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples).      
+&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
@@ -311,8 +311,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.   
 
 <br></br>
-#### `get_feature_names_out(input_features=None)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L583)  
-&emsp; Returns the feature names of the input data. In none exist, generates standard feature names.    
+#### `get_feature_names_out(input_features=None)`  
+&emsp; Returns the feature names of the input data. In none exist, generates standard feature names. &emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L583)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **input_features** : *list of str, default=None*    
@@ -329,8 +329,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ValueError** : If n_features_in_ is not set.  
 
 <br></br>
-#### `get_params()` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L622)  
-&emsp; Gets the hyperparameters for the `CMImputer`.    
+#### `get_params()`  
+&emsp; Gets the hyperparameters for the `CMImputer`. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L622)   
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **None**  
@@ -340,8 +340,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; &emsp; Parameter names mapped to their values.  
 
 <br></br>
-#### `set_params(**params)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L662)  
-&emsp; Sets the parameters for the `CMImputer`.    
+#### `set_params(**params)`  
+&emsp; Sets the hyperparameters for the `CMImputer`. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L662)    
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **params** : *dict*    
@@ -355,8 +355,8 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **ValueError** : If an invalid parameter is passed.  
 
 <br></br>
-#### `evaluate(X)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L682)  
-&emsp; Evaluates how well the trained model explains the input data using log-likleihood.    
+#### `evaluate(X)`   
+&emsp; Evaluates how well the trained model explains the input data using log-likleihood. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L682)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
