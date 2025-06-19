@@ -38,9 +38,10 @@ class cm_tpm.CMImputer(*, settings='custom', missing_values=nan, n_components_tr
  patience=10, lr=0.001, weight_decay=0.01, use_gpu=True, random_state=None, verbose=0, copy=True, keep_empty_features=False)
 ``` 
 <p align="right"><a href="https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15">source</a></p>
+
 Imputation for completing missing values using Continuous Mixtures of Tractable Probabilistic Models (CM-TPM), a framework created by [Correia et al. (2023)](https://arxiv.org/abs/2209.10584).
 
-A CM-TPM is trained using input data, which involves learning the parameters of a neural network that outputs TPM structures and parameters. The trained CM-TPM is used to impute missing values by either optimizing the missing values or by using the properties of the TPM component. 
+A CM-TPM is trained using input data, which involves learning the parameters of a neural network that outputs TPM structures and parameters. The trained CM-TPM is used to impute missing values by either optimizing the missing values or by using the properties of the TPM components. 
 
 For more details, please refer to the original article or the thesis (link coming soon) corresponding to this package.
 
@@ -169,8 +170,9 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 ---
 # Methods
 
-`fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
+#### `fit(X, save_model_path=None, sep=',', decimal='.')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
 &emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*.  
+<br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
 &emsp; &emsp; &emsp; Input data with 2 dimensions used to train the model.  
@@ -180,12 +182,18 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; &emsp; Delimiter for csv files.  
 &emsp; &emsp; - **decimal** : *str, default='.'*  
 &emsp; &emsp; &emsp; Decimal seperator for csv files.  
+<br></br>
 &emsp; **Returns**:  
 &emsp; &emsp; - **self** : *object*  
 &emsp; &emsp; &emsp; The fitted `CMImputer` instance.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
 
 <br></br>
-`transform(X, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [source](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L301)  
+#### `transform(X, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L301)  
+&emsp; Imputes all missing values in the input dataset.  
+<br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
 &emsp; &emsp; &emsp; Input data with 2 dimensions, the missing values in this data are imputed.  
@@ -200,9 +208,164 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 &emsp; &emsp; - **return_format** : {'auto', 'ndarray', 'dataframe'}, default='auto'  
 &emsp; &emsp; &emsp; Format of the returned imputed data. 'auto' returns the same format as **X**, 'ndarray' always returns a `NumPy` array,  
 &emsp; &emsp; &emsp; and 'dataframe' always returns a `pandas` dataframe.  
+<br></br>
 &emsp; **Returns**:  
 &emsp; &emsp; - **X_imputed** : *array-like of shape (n_samples, n_features)*  
 &emsp; &emsp; &emsp; The imputed dataset.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If the model is not fitted.  
+&emsp; &emsp; - **ValueError** : If an unknown file format is provided as a save path.  
+&emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
+
+<br></br>
+#### `fit_transform(X, save_model_path=None, save_output_path=None, sep=',', decimal='.', return_format='auto')` &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L435)  
+&emsp; Fits the imputer and then imputes the missing values in the input data.  
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
+&emsp; &emsp; &emsp; Input data with 2 dimensions, the missing values in this data are imputed.  
+&emsp; &emsp; - **save_model_path** : *str or None, default=None*  
+&emsp; &emsp; &emsp; File location to save the trained model. If None, the model is not saved to a file.  
+&emsp; &emsp; - **save_output_path** : *str or None, default=None*  
+&emsp; &emsp; &emsp; If a file location is provided, saves the output data to a file in that location.  
+&emsp; &emsp; &emsp; If this parameter is not set and **X** is a file location, the output is saved to '**X** + _imputed'.  
+&emsp; &emsp; &emsp; Otherwise, the output is not saved to a file.  
+&emsp; &emsp; - **sep** : *str, default=','*  
+&emsp; &emsp; &emsp; Delimiter for csv files.  
+&emsp; &emsp; - **decimal** : *str, default='.'*  
+&emsp; &emsp; &emsp; Decimal seperator for csv files.  
+&emsp; &emsp; - **return_format** : {'auto', 'ndarray', 'dataframe'}, default='auto'  
+&emsp; &emsp; &emsp; Format of the returned imputed data. 'auto' returns the same format as **X**, 'ndarray' always returns a `NumPy` array,  
+&emsp; &emsp; &emsp; and 'dataframe' always returns a `pandas` dataframe.  
+<br></br>
+&emsp; **Returns**:  
+&emsp; &emsp; - **X_imputed** : *array-like of shape (n_samples, n_features)*  
+&emsp; &emsp; &emsp; The imputed dataset.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If an unknown file format is provided as a save path.  
+&emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.  
+
+<br></br>
+#### `save_model(path)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L453)  
+&emsp; Saves a trained model to a specified file location.    
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **path** : *str*    
+&emsp; &emsp; &emsp; The file location to save the model to.   
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **None**  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If the model is not fitted.  
+
+<br></br>
+#### `load_model(path)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
+&emsp; Loads a trained model from a specified file location. This is a class method, meaning it can be called without initializing a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples).      
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **path** : *str*    
+&emsp; &emsp; &emsp; The file location where the model is stored.   
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **CMImputer** : *object*  
+&emsp; &emsp; &emsp; The loaded `CMImputer` instance.   
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **FileNotFoundError** : If the file location does not contain model files.  
+
+<br></br>
+#### `transform_from_file(X, load_model_path, )` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
+&emsp; Imputes all missing values in the input data using a `CMImputer` loaded from a file. This is a class method, meaning it can be called without initializing a `CMImputer` instance, see [Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples).      
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
+&emsp; &emsp; &emsp; Input data with 2 dimensions, the missing values in this data are imputed.  
+&emsp; &emsp; - **load_model_path** : *str*    
+&emsp; &emsp; &emsp; The file location where the model is stored.   
+&emsp; &emsp; - **save_output_path** : *str or None, default=None*  
+&emsp; &emsp; &emsp; If a file location is provided, saves the output data to a file in that location.  
+&emsp; &emsp; &emsp; If this parameter is not set and **X** is a file location, the output is saved to '**X** + _imputed'.  
+&emsp; &emsp; &emsp; Otherwise, the output is not saved to a file.  
+&emsp; &emsp; - **sep** : *str, default=','*  
+&emsp; &emsp; &emsp; Delimiter for csv files.  
+&emsp; &emsp; - **decimal** : *str, default='.'*  
+&emsp; &emsp; &emsp; Decimal seperator for csv files.  
+&emsp; &emsp; - **return_format** : {'auto', 'ndarray', 'dataframe'}, default='auto'  
+&emsp; &emsp; &emsp; Format of the returned imputed data. 'auto' returns the same format as **X**, 'ndarray' always returns a `NumPy` array,  
+&emsp; &emsp; &emsp; and 'dataframe' always returns a `pandas` dataframe.  
+<br></br>
+&emsp; **Returns**:  
+&emsp; &emsp; - **X_imputed** : *array-like of shape (n_samples, n_features)*  
+&emsp; &emsp; &emsp; The imputed dataset.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If a model load path is not specified.  
+&emsp; &emsp; - **FileNotFoundError** : If the model file location does not contain model files.  
+&emsp; &emsp; - **ValueError** : If the model is not fitted.  
+&emsp; &emsp; - **ValueError** : If an unknown file format is provided as a save path.  
+&emsp; &emsp; - **ImportError** : If one of {xlsx, parquet, feather} files is used without the required dependency.   
+
+<br></br>
+#### `get_feature_names_out(input_features=None)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L583)  
+&emsp; Returns the feature names of the input data. In none exist, generates standard feature names.    
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **input_features** : *list of str, default=None*    
+&emsp; &emsp; &emsp; List of feature names. If None, uses feature names seen during **fit()**.  
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **feature_names_out** : *list of str*  
+&emsp; &emsp; &emsp; A list containing the output feature names.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If the model is not fitted.  
+&emsp; &emsp; - **ValueError** : If input_features is not equal to feauture_names_in.  
+&emsp; &emsp; - **ValueError** : If the length of input_features is not equal to n_features_in_.  
+&emsp; &emsp; - **ValueError** : If n_features_in_ is not set.  
+
+<br></br>
+#### `get_params()` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L622)  
+&emsp; Gets the hyperparameters for the `CMImputer`.    
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **None**  
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **params** : *dict*    
+&emsp; &emsp; &emsp; Parameter names mapped to their values.  
+
+<br></br>
+#### `set_params(**params)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L662)  
+&emsp; Sets the parameters for the `CMImputer`.    
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **params** : *dict*    
+&emsp; &emsp; &emsp; Parameter names mapped to their updated values.   
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **self** : *object*   
+&emsp; &emsp; &emsp; An updated `CMImputer` instance.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If an invalid parameter is passed.  
+
+<br></br>
+#### `evaluate(X)` &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp; [[source]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L682)  
+&emsp; Evaluates how well the trained model explains the input data using log-likleihood.    
+<br></br>
+&emsp; **Parameters**:  
+&emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
+&emsp; &emsp; &emsp; Input data with 2 dimensions, the missing values in this data are imputed.   
+<br></br> 
+&emsp; **Returns**:  
+&emsp; &emsp; - **log_likelihood** : *float*   
+&emsp; &emsp; &emsp; The log-likelihood of the input data under the trained model.  
+<br></br>
+&emsp; **Raises**:  
+&emsp; &emsp; - **ValueError** : If the model is not fitted.  
 
 ---
 # Examples
