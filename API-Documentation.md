@@ -164,7 +164,7 @@ array([[1., 2., 3.],
        [4., 5., 6.],
        [1., 8., 9.]])
 ```
-For more detailed examples, see [several examples](https://github.com/Hakim-Agni/cm-tpm/wiki/API-Documentation#examples) in this document.
+For more detailed examples, see [several examples](#examples) in this document.
 
 
 ---
@@ -264,7 +264,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 <br></br>
 #### `load_model(path)`  
 &emsp; Loads a trained model from a specified file location. This is a class method, meaning it can be called without initializing  
-&emsp; a `CMImputer` instance, see [Examples](#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
+&emsp; a `CMImputer` instance, see [Examples](#model-saving-and-loading). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L505)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **path** : *str*    
@@ -280,7 +280,7 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 <br></br>
 #### `transform_from_file(X, load_model_path, )`  
 &emsp; Imputes all missing values in the input data using a `CMImputer` loaded from a file. This is a class method, meaning  
-&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](#examples). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
+&emsp; it can be called without initializing a `CMImputer` instance, see [Examples](#model-saving-and-loading). &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; &emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L401)  
 <br></br>
 &emsp; **Parameters**:  
 &emsp; &emsp; - **X** : *array-like of shape (n_samples, n_features) or a filepath (csv, xlsx, parquet, or feather)*  
@@ -371,3 +371,30 @@ For more detailed examples, see [several examples](https://github.com/Hakim-Agni
 
 ---
 # Examples
+
+Here, you can find various example of uses of the package. These examples are sorted by category.
+
+### Core Functionality
+#### Fit and Transform Usage:
+
+#### Fit_transform Usage:
+
+#### Categorical Data:
+
+
+### Hyperparameters
+
+
+### Model Saving and Loading
+
+
+### Data from Files
+
+
+### Evaluation
+
+
+### Debugging
+
+
+### Miscellaneous
