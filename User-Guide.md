@@ -8,12 +8,12 @@ In this guide, you can find the following:
 - [Frequently Asked Questions](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#frequently_asked_questions) and answers.
 
 ---
-# Installation
+## Installation
 
-## Installing the Package
+### Installing the Package
 You can install the package via pip or clone it directly from GitHub.
 
-### Option 1: Using pip (recommended)
+#### Option 1: Using pip (recommended)
 ```bash
 pip install cm-tpm
 ```
@@ -23,7 +23,7 @@ If you also want to install all optional dependencies, use:
 pip install cm-tpm[all]
 ```
 
-### Option 2: Install from source
+#### Option 2: Install from source
 ```bash
 git clone https://github.com/Hakim-Agni/cm-tpm.git
 cd cm-tpm
@@ -34,7 +34,7 @@ Once installed locally, you can install all requirements using:
 pip install -r 'requirements.txt'
 ```
 
-## Installing a GPU
+### Installing a GPU
 To install PyTorch with GPU (CUDA) support, follow the instructions at: https://pytorch.org/get-started/locally/.  
 For example, install CUDA 12.6 using:
 ```bash
@@ -50,7 +50,7 @@ print(torch.cuda.is_available())
 If installed correctly, the output will show `True`.
 
 ---
-# Quick Start
+## Quick Start
 
 The most basic way to use **cm-tpm** looks like this:
 ```python
@@ -91,7 +91,7 @@ print(X_imputed)
 Here, *X_train* is used for training a model, and the trained model is used to impute missing values in *X_missing*.
 
 ---
-# Examples
+## Examples
 
 ### Impute a real-world dataset
 ```python
@@ -128,7 +128,7 @@ These include just a few hyperparameters, the full list is found in the [[API Do
 
 ---
 
-# Frequently Asked Questions
+## Frequently Asked Questions
 
 ### Q: Does **cm-tpm** support categorical data?
 A: Yes, **cm-tpm** supports categorical data by automatically encoding categorical features in the data. Naturally, the encoded features are reverted back to their original after imputation.
