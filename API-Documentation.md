@@ -37,7 +37,7 @@ class cm_tpm.CMImputer(*, settings='custom', missing_values=nan, n_components_tr
  activation='LeakyReLU', batch_norm=True, dropout_rate=0.1, skip_layers=True, max_iter=100, batch_size_train=1024, batch_size_impute=256, tol=1e-4, 
  patience=10, lr=0.001, weight_decay=0.01, use_gpu=True, random_state=None, verbose=0, copy=True, keep_empty_features=False)
 ``` 
-<p align="right"><a href="https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15">source</a></p>
+<p align="right"><a href="https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L15">[source code]</a></p>
 
 Imputation for completing missing values using Continuous Mixtures of Tractable Probabilistic Models (CM-TPM), a framework created by [Correia et al. (2023)](https://arxiv.org/abs/2209.10584).
 
