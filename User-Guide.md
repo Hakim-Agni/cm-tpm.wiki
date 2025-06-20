@@ -2,9 +2,9 @@
 
 In this guide, you can find the following:
 - [Installation Instructions](#installation) for the package.
-- [A Quick Guide](#quick-guide) to using the package.
+- [A Quick Start](#quick-start) to using the package.
 - [Some Examples](#examples) for usage.
-- [Frequently Asked Questions](#frequently_asked_questions) and answers.
+- [Frequently Asked Questions](#frequently-asked-questions) and answers.
 
 ---
 # Installation
