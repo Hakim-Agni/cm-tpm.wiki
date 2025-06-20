@@ -8,7 +8,7 @@ This document contains the following:
 - [Several Examples](#examples) showcasing various features of the package.
 
 ---
-# API Overview
+## API Overview
 
 The main entry point is the `CMImputer` class. This class is used for all functionalities of the package.
 
@@ -30,7 +30,7 @@ The `CMImpter` class also included several additional features:
 
 
 ---
-# CMImputer
+## CMImputer
 
 ```python
 class cm_tpm.CMImputer(*, settings='custom', missing_values=nan, n_components_train=256, n_components_impute=2048, latent_dim=4, top_k=None, lo=False, 
@@ -169,7 +169,7 @@ For more detailed examples, see [several examples](#examples) in this document.
 
 
 ---
-# Methods
+## Methods
 
 #### `fit(X, save_model_path=None, sep=',', decimal='.')`  
 &emsp; Fits the imputer on *X*. In other words, this functions trains a CM-TPM using training data *X*. &emsp;&emsp;&emsp;&emsp;&emsp;&emsp; [[source code]](https://github.com/Hakim-Agni/cm-tpm/blob/master/src/cm_tpm/_cm.py#L233)  
@@ -371,7 +371,7 @@ For more detailed examples, see [several examples](#examples) in this document.
 &emsp; &emsp; - **ValueError** : If the model is not fitted.  
 
 ---
-# Examples
+## Examples
 
 Here, you can find various example of uses of the package. These examples are sorted by category:
 - [Core Functionality](#core-functionality)  
@@ -407,10 +407,13 @@ Here, you can find various example of uses of the package. These examples are so
 &emsp; - Verbose Example  
 &emsp; - Plotting Log-Likelihoods throughout Training  
 - [Miscellaneous](#miscellaneous)  
-&emsp; - Setting Feature Names  
+&emsp; - Setting Feature Names
+  
+---
+### Core Functionality
 
-## Core Functionality
-### Fit and Transform Usage
+---
+#### Fit and Transform Usage
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -435,8 +438,8 @@ array([[1., 2.],
        [2., 3.],
        [3., 4.]])
 ```
-
-### Fit_transform Usage
+---
+#### Fit_transform Usage
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -458,7 +461,8 @@ array([[1., 4.],
        [1., 4.]])
 ```
 
-### Categorical Data
+---
+#### Categorical Data
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -484,8 +488,11 @@ array([['Blue', 'Red'],
        ['Red', 'Blue']])
 ```
 
-## Hyperparameters
-### Fast Settings
+---
+### Hyperparameters
+
+---
+#### Fast Settings
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -502,10 +509,10 @@ X_imputed = imputer.fit_transform(X)
 # Print the imputed data
 print(X_imputed)
 ```
-**Expected output**:
 **Notes**:
 - Parameters set by the 'fast' setting **cannot** be overridden.
 
+**Expected output**:
 ```python
 array([[1., 5.],
        [2., 3.],
@@ -513,7 +520,8 @@ array([[1., 5.],
 ```
 Using this setting option, you can expect quick results, but less accurate than the other settings.
 
-### Balanced Settings
+---
+#### Balanced Settings
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -541,7 +549,8 @@ array([[1., 3.],
 ```
 Using this setting option, you can expect better results than using the 'fast' setting, but slightly slower.
 
-### Precise Settings
+---
+#### Precise Settings
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -569,7 +578,8 @@ array([[1., 4.],
 ```
 Using this setting option, you can expect accurate results, but slower than the other settings.
 
-### Custom Settings
+---
+#### Custom Settings
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -592,7 +602,9 @@ X_imputed = imputer.fit_transform(X)
 # Print the imputed data
 print(X_imputed)
 ```
-Here, we use a random selection of hyperparameter for demonstration purposed. In practice, you can set every [hyperparameter](#parameters) as you wish.  
+**Notes**:
+- Here, we use a random selection of hyperparameter for demonstration purposed. In practice, you can set every [hyperparameter](#parameters) as you wish.  
+
 **Expected output**:
 ```python
 array([[1., 4.],
@@ -600,7 +612,8 @@ array([[1., 4.],
        [1., 4.]])
 ```
 
-### Getting Hyperparameters
+---
+#### Getting Hyperparameters
 ```python
 from cm_tpm import CMImputer
 
@@ -621,8 +634,8 @@ print(params)
 'skip_layers': False, 'max_iter': 100, 'batch_size_train': 1024, 'batch_size_impute': 256, 'tol': 0.0001, 'patience': 10,   
 'lr': 0.001, 'weight_decay': 0.01, 'use_gpu': True, 'random_state': None, 'verbose': 0, 'copy': True, 'keep_empty_features': False}  
 ```
-
-### Setting Hyperparameters (after initialing)
+---
+#### Setting Hyperparameters (after initialing)
 ```python
 from cm_tpm import CMImputer
 
@@ -648,7 +661,8 @@ print(params)
 {'missing_values': '', 'n_components_train': 128, 'n_components_impute': 128}
 ```
 
-### Setting a Custom Neural Network
+---
+#### Setting a Custom Neural Network
 ```python
 import numpy as np
 import torch.nn as nn
@@ -686,9 +700,10 @@ array([[1., 4.]
        [2., 3.]
        [1., 4.]])
 ```
-
-## Related to Data
-### Multiple Missing Value Types
+---
+### Related to Data
+---
+#### Multiple Missing Value Types
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -709,8 +724,8 @@ array([['1.0', '4.0'],
        ['2.0', '3.0'],
        ['1.0', '4.0']])
 ```
-
-### Ordinal Data
+---
+#### Ordinal Data
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -738,8 +753,8 @@ array([['Low', '2.0'],
        ['Medium', '6'],
        ['High', '10']])
 ```
-
-### CSV Files
+---
+#### CSV Files
 ```python
 from cm_tpm import CMImputer
 
@@ -759,8 +774,8 @@ print(X_imputed)
 **Expected output**:
 - Depends on the data stored in 'path/to/data.csv'.
 - The output is also saved to a file: 'path/to/data_imputed.csv'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
-
-### XLSX Files
+---
+#### XLSX Files
 ```python
 from cm_tpm import CMImputer
 
@@ -780,8 +795,8 @@ print(X_imputed)
 **Expected output**:
 - Depends on the data stored in 'path/to/data.xlsx'.
 - The output is also saved to a file: 'path/to/data_imputed.xlsx'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
-
-### Parquet Files
+---
+#### Parquet Files
 ```python
 from cm_tpm import CMImputer
 
@@ -801,8 +816,8 @@ print(X_imputed)
 **Expected output**:
 - Depends on the data stored in 'path/to/data.parquet'.
 - The output is also saved to a file: 'path/to/data_imputed.parquet'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
-
-### Feather Files
+---
+#### Feather Files
 ```python
 from cm_tpm import CMImputer
 
@@ -822,8 +837,8 @@ print(X_imputed)
 **Expected output**:
 - Depends on the data stored in 'path/to/data.feather'.
 - The output is also saved to a file: 'path/to/data_imputed.feather'. For another save location, set the `save_output_path` parameter in the `transform` or `fit_transform` function.
-
-### Outputting to a File
+---
+#### Outputting to a File
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -851,10 +866,10 @@ array([['1.0', '4.0'],
        ['2.0', '3.0'],
        ['1.0', '4.0']])
 ```
-
-
-## Model Saving and Loading
-### Saving a Trained Model
+---
+### Model Saving and Loading
+---
+#### Saving a Trained Model
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -880,8 +895,8 @@ imputer.save_model(filepath)
 ```
 Model has been successfully saved at 'path/to/model'.
 ```
-
-### Saving Directly using `fit`
+---
+#### Saving Directly using `fit`
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -906,8 +921,8 @@ imputer.fit(X_train, save_model_path=filepath)
 ```
 Model has been succesfully saved at 'path/to/model'.
 ```
-
-### Loading a Trained Model
+---
+#### Loading a Trained Model
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -933,8 +948,8 @@ array([[1., 1.],
        [2., 3.],
        [3., 4.]])
 ```
-
-### Loading and Using a Trained Model Directly using `transform_from_file`
+---
+#### Loading and Using a Trained Model Directly using `transform_from_file`
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -960,9 +975,10 @@ array([[1., 1.],
        [2., 3.],
        [3., 4.]])
 ```
-
-## Evaluation
-### Evaluating the Model Fit
+---
+### Evaluation
+---
+#### Evaluating the Model Fit
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -996,8 +1012,8 @@ print(likelihood2)
 -1.2049541473388672
 ```
 Since a higher log-likelihood is better, we conclude that the first imputer is better fit to the training data in this case.
-
-### Evaluation Imputation Quality (using log-likelihood)
+---
+#### Evaluation Imputation Quality (using log-likelihood)
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -1038,9 +1054,10 @@ array([[1., 2.],
        [2., 4.]]), -1.42733895778656
 ```
 In this case, we see that the second imputation is better than the first.
-
-## Debugging
-### Verbose settings
+---
+### Debugging
+---
+#### Verbose settings
 The package offers four levels of verbosity:
 - **0 - Silent** (default): No output is shown. Suitable for production or when debugging is not
 needed.  
@@ -1064,8 +1081,8 @@ The verbosity level can be selected when initializing a `CMImputer` instance:
 ```python
 imputer = CMImputer(verbose=3)      # Replace with desired verbose level
 ```
-
-### Verbose Example
+---
+#### Verbose Example
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -1102,8 +1119,8 @@ array([[1., 4.],
        [2., 3.],
        [1., 4.]])
 ```
-
-### Plotting Log-Likelihoods throughout Training
+---
+#### Plotting Log-Likelihoods throughout Training
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -1133,9 +1150,10 @@ plt.show()
 ![LL-plot](https://github.com/user-attachments/assets/bd839419-be7c-4b5f-805c-350ed9018c6b)  
 This plot displays unstable training, which is caused by using a tiny dataset for training.
 
-
-## Miscellaneous
-### Setting Feature Names
+---
+### Miscellaneous
+---
+#### Setting Feature Names
 ```python
 import numpy as np
 from cm_tpm import CMImputer
@@ -1168,3 +1186,4 @@ print(X_imputed)
 1       2.0       3.0
 2       5.0       4.0
 ```
+---
