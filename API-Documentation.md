@@ -373,13 +373,40 @@ For more detailed examples, see [several examples](#examples) in this document.
 # Examples
 
 Here, you can find various example of uses of the package. These examples are sorted by category:
-- [Core Functionality](#core-functionality)
-- [Hyperparameters](#hyperparameters)
-- [Related to Data](#related-to-data)
-- [Model Saving and Loading](#model-saving-and-loading)
-- [Evaluation](#evaluation)
-- [Debugging](#debugging)
-- [Miscellaneous](#miscellaneous)
+- [Core Functionality](#core-functionality)  
+&emsp; - Fit and Transform Usage  
+&emsp; - Fit_transform Usage  
+&emsp; - Categorical Data  
+- [Hyperparameters](#hyperparameters)  
+&emsp; - Fast Settings  
+&emsp; - Balanced Settings  
+&emsp; - Precise Settings  
+&emsp; - Custom Settings  
+&emsp; - Getting Hyperparameters  
+&emsp; - Setting Hyperparameters  
+&emsp; - Setting a Custom Neural Network  
+- [Related to Data](#related-to-data)  
+&emsp; - Multiple Missing Value Types  
+&emsp; - Ordinal Data  
+&emsp; - CSV Files  
+&emsp; - XSLX Files  
+&emsp; - Parquet Files  
+&emsp; - Feather Files  
+&emsp; - Outputting to a File  
+- [Model Saving and Loading](#model-saving-and-loading)  
+&emsp; - Saving a Trained Model  
+&emsp; - Saving Directly using Fit  
+&emsp; - Loading a Trained Model  
+&emsp; - Loading and Using a Trained Model Directly  
+- [Evaluation](#evaluation)  
+&emsp; - Evaluating the Model Fit  
+&emsp; - Evaluation Imputation Quality  
+- [Debugging](#debugging)  
+&emsp; - Verbose Settings  
+&emsp; - Verbose Example  
+&emsp; - Plotting Log-Likelihoods throughout Training  
+- [Miscellaneous](#miscellaneous)  
+&emsp; - Setting Feature Names  
 
 ## Core Functionality
 ### Fit and Transform Usage
@@ -1102,7 +1129,7 @@ plt.show()
 - When using the 'optimization' imputation method, the log-likelihoods during imputation can also be plotted. These values are found in the `imputing_likelihoods_` attribute of `CMImputer`.
 
 **Expected output**:  
-![LL-plot](https://github.com/user-attachments/assets/1f2db51a-1783-40ef-b175-fed7353007ec)  
+![LL-plot](https://github.com/user-attachments/assets/bd839419-be7c-4b5f-805c-350ed9018c6b)  
 This plot displays unstable training, which is caused by using a tiny dataset for training.
 
 
