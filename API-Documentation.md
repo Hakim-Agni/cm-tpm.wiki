@@ -1,5 +1,5 @@
 # API Documentation
-## Welcome to the API documentation of **cm-tpm**!
+### Welcome to the API documentation of **cm-tpm**!
 
 This document contains the following:
 - [An API Overview](#api-overview) of the package.
