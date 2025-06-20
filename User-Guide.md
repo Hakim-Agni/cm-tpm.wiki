@@ -107,7 +107,7 @@ from cm_tpm import CMImputer
 
 imputer = CMImputer(n_components_train=32, n_components_impute=128, top_k=5)
 ```
-These include just a few hyperparameters, the full list is found in the [[API Documentation]].
+These include just a few hyperparameters, the full list is found in the [API Documentation](./API-Documentation).
 
 ---
 
