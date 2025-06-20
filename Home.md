@@ -1,5 +1,5 @@
 # Home
-## Welcome to the `cm-tpm` project Wiki!
+### Welcome to the `cm-tpm` project Wiki!
 
 This wiki contains documentation for **cm-tpm**, a Python package for imputing missing data using Continuous Mixtures of Tractable Probabilistic Models.
 
