@@ -1,3 +1,4 @@
+# API Documentation
 ## Welcome to the API documentation of **cm-tpm**!
 
 This document contains the following:
