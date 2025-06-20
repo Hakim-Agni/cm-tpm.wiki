@@ -1,10 +1,10 @@
 ### Welcome to the User Guide of **cm-tpm**!  
 
 In this guide, you can find the following:
-- [Installation Instructions](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#installation) for the package.
-- [A Quick Guide](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#quick-guide) to using the package.
-- [Some Examples](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#examples) for usage.
-- [Frequently Asked Questions](https://github.com/Hakim-Agni/cm-tpm/wiki/User-Guide#frequently_asked_questions) and answers.
+- [Installation Instructions](#installation) for the package.
+- [A Quick Guide](#quick-guide) to using the package.
+- [Some Examples](#examples) for usage.
+- [Frequently Asked Questions](#frequently_asked_questions) and answers.
 
 ---
 # Installation
