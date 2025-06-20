@@ -126,7 +126,7 @@ A: Yes, **cm-tpm** follows sklearn's API with `fit`, `transform`, and `fit_trans
 A: Yes, **cm-tpm** works on all 2-dimensional datasets, this also includes image data.
 
 ### Q: Does **cm-tpm** support ordinal data?
-A: Partially. **cm-tpm** can support ordinal data if the user explicitly specifies which features are ordinal and provides their ordering. This can be done via the `ordinal_features` parameter in *CMImputer*. See the [[API Documentation]] for details.
+A: Partially. **cm-tpm** can support ordinal data if the user explicitly specifies which features are ordinal and provides their ordering. This can be done via the `ordinal_features` parameter in *CMImputer*. See the [API Documentation](./API-Documentation) for details.
 
 ---
 For other questions, please reach out via [GitHub Discussions](https://github.com/Hakim-Agni/cm-tpm/discussions).
