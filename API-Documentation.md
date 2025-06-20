@@ -977,6 +977,7 @@ array([[1., 1.],
 ```
 ---
 ### Evaluation
+
 ---
 #### Evaluating the Model Fit
 ```python
@@ -1012,6 +1013,7 @@ print(likelihood2)
 -1.2049541473388672
 ```
 Since a higher log-likelihood is better, we conclude that the first imputer is better fit to the training data in this case.
+
 ---
 #### Evaluation Imputation Quality (using log-likelihood)
 ```python
@@ -1054,8 +1056,10 @@ array([[1., 2.],
        [2., 4.]]), -1.42733895778656
 ```
 In this case, we see that the second imputation is better than the first.
+
 ---
 ### Debugging
+
 ---
 #### Verbose settings
 The package offers four levels of verbosity:
@@ -1081,6 +1085,7 @@ The verbosity level can be selected when initializing a `CMImputer` instance:
 ```python
 imputer = CMImputer(verbose=3)      # Replace with desired verbose level
 ```
+
 ---
 #### Verbose Example
 ```python
@@ -1119,6 +1124,7 @@ array([[1., 4.],
        [2., 3.],
        [1., 4.]])
 ```
+
 ---
 #### Plotting Log-Likelihoods throughout Training
 ```python
@@ -1152,6 +1158,7 @@ This plot displays unstable training, which is caused by using a tiny dataset fo
 
 ---
 ### Miscellaneous
+
 ---
 #### Setting Feature Names
 ```python
@@ -1186,4 +1193,5 @@ print(X_imputed)
 1       2.0       3.0
 2       5.0       4.0
 ```
+
 ---
