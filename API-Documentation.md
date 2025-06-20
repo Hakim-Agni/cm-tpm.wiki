@@ -372,7 +372,14 @@ For more detailed examples, see [several examples](#examples) in this document.
 ---
 # Examples
 
-Here, you can find various example of uses of the package. These examples are sorted by category.
+Here, you can find various example of uses of the package. These examples are sorted by category:
+- [Core Functionality](#core-functionality)
+- [Hyperparameters](#hyperparameters)
+- [Related to Data](#related-to-data)
+- [Model Saving and Loading](#model-saving-and-loading)
+- [Evaluation](#evaluation)
+- [Debugging](#debugging)
+- [Miscellaneous](#miscellaneous)
 
 ## Core Functionality
 ### Fit and Transform Usage
@@ -444,9 +451,9 @@ print(X_imputed)
 ```
 **Expected output**:
 ```python
-array([['Blue' 'Red'],
-       ['Green' 'Blue'],
-       ['Red' 'Blue']])
+array([['Blue', 'Red'],
+       ['Green', 'Blue'],
+       ['Red', 'Blue']])
 ```
 
 ## Hyperparameters
@@ -472,9 +479,9 @@ print(X_imputed)
 - Parameters set by the 'fast' setting **cannot** be overridden.
 
 ```python
-array([[1. 5.],
-       [2. 3.],
-       [1. 4.]])
+array([[1., 5.],
+       [2., 3.],
+       [1., 4.]])
 ```
 Using this setting option, you can expect quick results, but less accurate than the other settings.
 
@@ -500,9 +507,9 @@ print(X_imputed)
 
 **Expected output**:
 ```python
-array([[1. 3.],
-       [2. 3.],
-       [1. 4.]])
+array([[1., 3.],
+       [2., 3.],
+       [1., 4.]])
 ```
 Using this setting option, you can expect better results than using the 'fast' setting, but slightly slower.
 
@@ -528,9 +535,9 @@ print(X_imputed)
 
 **Expected output**:
 ```python
-array([[1. 4.],
-       [2. 3.],
-       [1. 4.]])
+array([[1., 4.],
+       [2., 3.],
+       [1., 4.]])
 ```
 Using this setting option, you can expect accurate results, but slower than the other settings.
 
@@ -560,9 +567,9 @@ print(X_imputed)
 Here, we use a random selection of hyperparameter for demonstration purposed. In practice, you can set every [hyperparameter](#parameters) as you wish.  
 **Expected output**:
 ```python
-array([[1. 4.],
-       [2. 3.],
-       [1. 4.]])
+array([[1., 4.],
+       [2., 3.],
+       [1., 4.]])
 ```
 
 ### Getting Hyperparameters
@@ -647,9 +654,9 @@ print(X_imputed)
 
 **Expected output**:
 ```python
-array([[1. 4.]
-       [2. 3.]
-       [1. 4.]])
+array([[1., 4.]
+       [2., 3.]
+       [1., 4.]])
 ```
 
 ## Related to Data
@@ -670,9 +677,9 @@ print(X_imputed)
 ```
 **Expected output**:
 ```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
+array([['1.0', '4.0'],
+       ['2.0', '3.0'],
+       ['1.0', '4.0']])
 ```
 
 ### Ordinal Data
@@ -699,9 +706,9 @@ print(X_imputed)
 ```
 **Expected output**:
 ```python
-array([['Low' '2.0'],
-       ['Medium' '6'],
-       ['High' '10']])
+array([['Low', '2.0'],
+       ['Medium', '6'],
+       ['High', '10']])
 ```
 
 ### CSV Files
@@ -812,9 +819,9 @@ print(X_imputed)
 
 **Expected output**:
 ```python
-array([['1.0' '4.0'],
-       ['2.0' '3.0'],
-       ['1.0' '4.0']])
+array([['1.0', '4.0'],
+       ['2.0', '3.0'],
+       ['1.0', '4.0']])
 ```
 
 
@@ -848,35 +855,288 @@ Model has been successfully saved at 'path/to/model'.
 
 ### Saving Directly using `fit`
 ```python
+import numpy as np
+from cm_tpm import CMImputer
 
+# Example data without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+
+# Example file path where the model must be saved
+filepath = 'path/to/model'      # Replace with an actual file path!
+
+# Initialize imputer
+imputer = CMImputer()
+
+# Fit imputer with the file path to save the model specified
+imputer.fit(X_train, save_model_path=filepath)
 ```
-**Expected output**:
-```python
+**Notes**:
+- The file path points to a folder where the model will be saved. Two files will be created in this folder: 'config.json' and 'model.pt'.
+- If a custom neural network is used, a third file will be created: 'custom_net.pt'.
 
+**Expected output**:
+```
+Model has been succesfully saved at 'path/to/model'.
 ```
 
 ### Loading a Trained Model
 ```python
+import numpy as np
+from cm_tpm import CMImputer
 
+# Example data with missing values
+X_missing = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Example file path where the model must be saved
+filepath = 'path/to/model'      # Replace with an actual file path!
+
+# load a saved imputer
+imputer = CMImputer.load_model(filepath)
+
+# Impute missing values
+X_imputed = imputer.transform(X_missing)
+
+# Print the imputed data
+print(X_imputed)
 ```
 **Expected output**:
 ```python
-
+array([[1., 1.],
+       [2., 3.],
+       [3., 4.]])
 ```
 
 ### Loading and Using a Trained Model Directly using `transform_from_file`
 ```python
+import numpy as np
+from cm_tpm import CMImputer
 
+# Example data with missing values
+X_missing = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Example file path where the model must be saved
+filepath = 'path/to/model'      # Replace with an actual file path!
+
+# Impute missing values using a saved imputer
+X_imputed = CMImputer.transform_from_file(X_missing, filepath)
+
+# Print the imputed data
+print(X_imputed)
 ```
+**Notes**:
+- This method does not require explicitly initiating a `CMImputer` instance. 
+
 **Expected output**:
 ```python
-
+array([[1., 1.],
+       [2., 3.],
+       [3., 4.]])
 ```
 
 ## Evaluation
+### Evaluating the Model Fit
+```python
+import numpy as np
+from cm_tpm import CMImputer
 
+# Example data without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+
+# Initialize and fit first imputer
+imputer1 = CMImputer()
+imputer1.fit(X_train)
+
+# Initialize and fit second imputer
+imputer2 = CMImputer()
+imputer2.fit(X_train)
+
+# Evaluate the likelihood of the training data under each model
+likelihood1 = imputer1.evaluate(X_train)
+likelihood2 = imputer2.evaluate(X_train)
+
+# Print the likelihoods
+print(likelihood1)
+print(likelihood2)
+```
+**Notes**:
+- The higher the log-likelihood, the better.
+- **Tip** : Try using different hyperparameter settings for the two imputer to see which settings work best on the training data.
+
+**Expected output**:
+```python
+-0.9929150938987732
+-1.2049541473388672
+```
+Since a higher log-likelihood is better, we conclude that the first imputer is better fit to the training data in this case.
+
+### Evaluation Imputation Quality (using log-likelihood)
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with and without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+X_missing = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize and fit two imputers
+imputer1 = CMImputer()
+imputer1.fit(X_train)
+imputer2 = CMImputer()
+imputer2.fit(X_train)
+
+# Impute the missing data twice for comparing
+X_imputed1 = imputer1.transform(X_missing)
+X_imputed2 = imputer2.transform(X_missing)
+
+# Evaluate the likelihood of the imputed data under each model
+likelihood1 = imputer1.evaluate(X_imputed1)
+likelihood2 = imputer2.evaluate(X_imputed2)
+
+# Print the imputed data with their respective likelihoods
+print(X_imputed1, likelihood1)
+print(X_imputed2, likelihood2)
+```
+**Notes**:
+- The higher the log-likelihood, the better.
+- **Tip** : Try using different hyperparameter settings for the two imputer to see which settings work best on the training data.
+
+**Expected output**:
+```python
+array([[1., 3.],
+       [2., 3.],
+       [0., 4.]]), -2.0776379108428955
+array([[1., 2.],
+       [2., 3.],
+       [2., 4.]]), -1.42733895778656
+```
+In this case, we see that the second imputation is better than the first.
 
 ## Debugging
+### Verbose settings
+The package offers four levels of verbosity:
+- **0 - Silent** (default): No output is shown. Suitable for production or when debugging is not
+needed.  
+- **1 - Basic**: Displays essential information, including:  
+&emsp; – Progress bars for training and imputation.  
+&emsp; &emsp; **Note**: This functionality requires and additional dependency, which can be installed using: `pip install cm-tpm[tqdm]`.    
+&emsp; – Whether the model is using GPU or CPU.  
+&emsp; – Timestamps for the start of training and imputation.  
+&emsp; – Confirmation of successful completion of training and imputation.  
+&emsp; – Final log-likelihood values for training and imputation.  
+- **2 - Detailed**: Adds the following information to level 1 (progress bars are replaced by
+textual updates):  
+&emsp; – Confirmation when a CM-TPM is successfully created.  
+&emsp; – Time taken for key steps (e.g., pre-processing, training, imputation).  
+&emsp; – Log-likelihood values every 10 epochs during training and imputation.  
+&emsp; – Notification when early stopping is triggered during training.  
+- **3 - Full**: Extends level 2 by also displaying:  
+&emsp; – Log-likelihood values at every epoch during training and imputation.  
+
+The verbosity level can be selected when initializing a `CMImputer` instance:
+```python
+imputer = CMImputer(verbose=3)      # Replace with desired verbose level
+```
+
+### Verbose Example
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize and fit imputer
+imputer = CMImputer(verbose=1)      # Set verbose to a value > 0
+X_imputed = imputer.fit_transform(X)
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**
+- Setting **verbose** equal to 1 enables the use of `tqdm` progress bars. To display the progress bars correctly, make sure to install the optional dependency, using: `pip install cm-tpm[tqdm]`.
+- When using the 'optimization' imputation method, a progress bar is also shown for the imputation process.
+
+**Expected output**:
+```
+Starting training with 100 epochs...
+Using device: cpu
+Training:  37%|███▋      | 37/100 [00:00<00:00, 75.70it/s]
+Training complete.
+Final Training Log-Likelihood: -0.6828761100769043
+Starting with imputing data...
+Using device: cpu
+Finished imputing data.
+Successfully imputed 2 missing values across 2 samples.
+Final imputed data log-likelihood: -1.5252711772918701
+```
+```python
+array([[1., 4.],
+       [2., 3.],
+       [1., 4.]])
+```
+
+### Plotting Log-Likelihoods throughout Training
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from cm_tpm import CMImputer
+
+# Example data with missing values
+X = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize and fit imputer
+imputer = CMImputer()
+X_imputed = imputer.fit_transform(X)
+
+# Get the log-likelihood throughout training
+train_likelihoods = imputer.training_likelihoods_
+
+# Plot the log-likelihoods in a graph (using matplotlib)
+plt.plot(train_likelihoods)
+plt.xlabel('Epoch')
+plt.ylabel('Log-Likelihood')
+plt.show()
+```
+**Notes**:
+- In this example we use `matplotlib` for plotting the graph. This package is **not** included `cm-tpm`, it must be installed separately: `pip install matplotlib`.
+- When using the 'optimization' imputation method, the log-likelihoods during imputation can also be plotted. These values are found in the `imputing_likelihoods_` attribute of `CMImputer`.
+
+**Expected output**:  
+![LL-plot](https://github.com/user-attachments/assets/1f2db51a-1783-40ef-b175-fed7353007ec)  
+This plot displays unstable training, which is caused by using a tiny dataset for training.
 
 
 ## Miscellaneous
+### Setting Feature Names
+```python
+import numpy as np
+from cm_tpm import CMImputer
+
+# Example data with and without missing values
+X_train = np.array([[1.0, 2.0], [2.0, 3.0], [3.0, 4.0]])
+X_missing = np.array([[1.0, np.nan], [2.0, 3.0], [np.nan, 4.0]])
+
+# Initialize and fit imputer
+imputer = CMImputer()
+imputer.fit(X_train)
+
+# Set custom feature names to the data
+imputer.get_feature_names_out(input_features=['column_1', 'column_2'])
+
+# Impute missing values
+X_imputed = imputer.transform(X_missing, return_format='dataframe')
+
+# Print the imputed data
+print(X_imputed)
+```
+**Notes**:
+- To display the new feature names, we choose the return format 'dataframe'.
+- When the function `get_feature_names_out()` is called without custom *input_features*, the feature names are defaulted to 'x0' and 'x1'.
+
+**Expected Output**:
+```python
+   column_1  column_2
+0       1.0       3.0
+1       2.0       3.0
+2       5.0       4.0
+```
