@@ -16,7 +16,7 @@ You can install the package via pip or clone it directly from GitHub.
 ```bash
 pip install cm-tpm
 ```
-This command install the latest version of **cm-tpm**, including all dependencies.  
+This command installs the latest version of **cm-tpm**, including all dependencies.  
 If you also want to install all optional dependencies, use:
 ```bash
 pip install cm-tpm[all]
